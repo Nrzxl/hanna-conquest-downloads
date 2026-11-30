@@ -20,7 +20,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Nrzxl/hanna-conquest-mobile
-          ref: 74aee28a070b317187df678f429faf8d4195c836
+          ref: 4426679d6530e84e870b8f065df4f3af683580ef
           token: ${{ secrets.HANNA_SOURCE_READ_TOKEN }}
           persist-credentials: false
           path: source
@@ -28,7 +28,7 @@ jobs:
         working-directory: source
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = '74aee28a070b317187df678f429faf8d4195c836'
+          test "$(git rev-parse HEAD)" = '4426679d6530e84e870b8f065df4f3af683580ef'
           grep -q '^version: 0.4.24+10367$' pubspec.yaml
           python3 -c "import json; assert json.load(open('backend/public_client_config.json'))['deployment_verified'] is False"
       - name: Install Flutter 3.47.9
